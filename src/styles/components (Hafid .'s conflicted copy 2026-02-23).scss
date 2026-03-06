@@ -1,0 +1,563 @@
+@use 'sass:color';
+@import './vars.scss';
+
+// - - - - - - - - - - - - - DS CARDS
+
+.ds-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+
+    h2 {
+        font-size: 26px;
+        font-weight: 500;
+        color: $Orange;
+    }
+}
+
+// - - - - - - - - - - - - - BUTTONZ
+
+.btn-z {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 8px 0 8px;
+    background-color: $Dark;
+    border-radius: 12px;
+    cursor: pointer;
+    color: $White;
+    height: 50px;
+    font-size: 18px;
+    font-weight: 400;
+
+    .icon-z {
+        width: 25px;
+        height: auto;
+        color: $White;
+    }
+
+    span {
+        padding: 0 8px;
+    }
+}
+
+.lined {
+    border: 2px solid $Dark;
+    background-color: transparent;
+    color: $Dark;
+
+    .icon-z {
+        color: $Dark;
+    }
+}
+
+//  - - - - - - - - - - - - -  INPUTZ
+
+.input-z {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-content: center;
+    gap: 6px;
+    // width: 100%;
+    // background-color: turquoise;
+
+    .label-z {
+        font-size: 17px;
+        font-weight: 450;
+        color: $Dark;
+    }
+
+    .input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 8px;
+        border: 2px solid $G_04;
+        border-radius: 12px;
+        background-color: transparent;
+        height: 54px;
+        width: 100%;
+        box-sizing: border-box;
+
+        svg {
+            width: 25px;
+            height: 25px;
+            color: $G_05;
+        }
+    }
+
+    .field-z {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: $Dark;
+        font-size: 17px;
+    }
+
+    .count-z {
+        font-size: 17px;
+        font-weight: 450;
+        color: $G_06;
+    }
+    .icon-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+
+        // Inherit color from parent or define specific
+        color: inherit;
+    }
+}
+
+
+// - - - - - - - - - - - - - - - - - - -  CHECK BUTTON
+.checkz-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 2px solid $G_04;
+    background: $White;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.1s ease;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.checkz-btn:active {
+    transform: scale(0.98);
+}
+.checkz-btn .checkz-icn {
+    width: 22px;
+    height: 22px;
+    color: $G_02;
+    stroke-width: 3px;
+    transition: color 0.22s ease, opacity 0.22s ease;
+}
+.checkz-btn.on {
+    background: $Orange;
+    border-color: $Orange;
+}
+.checkz-btn.on .checkz-icn {
+    color: $White;
+}
+.checkz-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+[data-theme='dark'] .checkz-btn {
+    background: transparent;
+    border-color: color.adjust(#333444, $lightness: 6%);
+}
+[data-theme='dark'] .checkz-btn .checkz-icn {
+    color: color.adjust(#333444, $lightness: 3%);
+}
+[data-theme='dark'] .checkz-btn.on {
+    background: $Orange;
+    border-color: $Orange;
+}
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - POPUP
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba($Dark, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &.open {
+        opacity: 1;
+    }
+
+    &.close {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+.popup-container {
+    background-color: $White;
+    border-radius: 20px;
+    padding: 20px;
+    width: 88%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    position: relative;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &.open {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    &.close {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: $G_05;
+        }
+
+        svg {
+            width: 32px;
+            height: 32px;
+            color: $G_06;
+        }
+    }
+
+    .popup-icon-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 300px;
+        // height: 300px;
+
+        .popup-main-icon {
+            width: 100%;
+            height: 100%;
+            color: $Green;
+        }
+    }
+
+    .popup-title {
+        font-size: 22px;
+        font-weight: 500;
+        color: $Dark;
+        line-height: 1.4;
+    }
+
+    .popup-text {
+        font-size: 18px;
+        color: $Dark;
+        line-height: 1.3;
+    }
+
+    .popup-action-btn {
+        width: 100%;
+    }
+}
+
+// - - - - - - - - - - - - - - - - - - - Time Picker
+
+.time-picker {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 20px 40px 20px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #f6f7fb 0%, #ffffff 60%, #f6f7fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.time-picker-rail {
+    position: absolute;
+    left: 54px;
+    right: 54px;
+    top: 45%;
+    height: 50px;
+    transform: translateY(-50%);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.04);
+    pointer-events: none;
+}
+
+.time-picker-inner {
+    width: 72%;
+    min-width: 200px;
+    display: flex;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.alarm-setting-box {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px;
+    border-top: 1px solid $G_02;
+}
+
+.repeat-days-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.repeat-day-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: none;
+    background-color: $G_02;
+    color: $G_09;
+    font-size: 16px;
+    font-weight: 450;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+
+    &:active {
+        transform: scale(0.97);
+    }
+
+    &.on {
+        background-color: $Orange;
+        color: $White;
+    }
+}
+
+.repeat-mode-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: $Orange;
+}
+
+.snooze-row {
+    display: flex;
+    gap: 8px;
+}
+
+.snooze-btn {
+    @extend .repeat-day-btn;
+    min-width: 64px;
+    text-align: center;
+}
+
+.alert-type-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.alert-type-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background-color: $G_03;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+
+    .alert-type-icon {
+        width: 36px;
+        height: 36px;
+        stroke-width: 2px;
+        color: $G_07;
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+
+    &.on {
+        background-color: $Orange;
+
+        .alert-type-icon {
+            color: $White;
+        }
+    }
+}
+
+[data-theme='dark'] .alert-type-btn {
+    border-color: color.adjust(#333444, $lightness: 8%);
+    background-color: color.adjust(#333444, $lightness: -4%);
+
+    span {
+        color: color.adjust(#333444, $lightness: 36%);
+    }
+
+    .alert-type-icon {
+        color: color.adjust(#333444, $lightness: 26%);
+    }
+
+    &.on {
+        border-color: $Orange;
+        background-color: color.adjust(#333444, $lightness: 12%);
+
+        span {
+            color: color.adjust(#333444, $lightness: 60%);
+        }
+
+        .alert-type-icon {
+            color: $Orange;
+        }
+    }
+}
+
+.time-picker-inner .picker-column {
+    flex: 1;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
+
+.time-picker-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    font-size: 20px;
+    font-weight: 500;
+    color: $G_07;
+    transition: all 0.3s ease;
+    scroll-snap-align: center;
+}
+
+.time-picker-item.selected {
+    color: $Orange;
+    font-size: 32px;
+    font-weight: 500;
+    transform: translateY(-1px);
+    opacity: 1;
+}
+
+.time-picker-inner .picker-item {
+    opacity: 0.35;
+}
+
+.time-picker-inner .picker-item:nth-child(2),
+.time-picker-inner .picker-item:nth-last-child(2) {
+    opacity: 0.6;
+}
+
+.time-picker-inner .picker-item-selected {
+    opacity: 1;
+}
+
+.time-picker-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // padding: 0 4px;
+    font-size: 32px;
+    font-weight: 600;
+    color: $Orange;
+    pointer-events: none;
+    margin-bottom: 7px;
+
+}
+
+// Hide default react-mobile-picker highlight lines inside our time picker
+.time-picker-inner > div:last-child > div {
+    background: transparent !important;
+    height: 0 !important;
+}
+
+// - - - - - - - - - - - - - - - - - - - - - - - Switch
+.switch-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.switch-label {
+    color: $Dark;
+    font-size: 18px;
+}
+
+.switch-z {
+    position: relative;
+    width: 56px;
+    height: 32px;
+    border-radius: 8px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.switch-z .track {
+    position: absolute;
+    inset: 0;
+    background: $G_03;
+    border-radius: 8px;
+    transition: background-color 0.25s ease;
+}
+
+.switch-z .thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: $White;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+    transform: translateX(0);
+}
+
+.switch-z.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.switch-z.on .track {
+    background: $Orange;
+}
+
+.switch-z.on .thumb {
+    transform: translateX(24px);
+    background: $White;
+}

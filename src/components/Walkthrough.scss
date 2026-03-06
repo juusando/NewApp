@@ -1,0 +1,228 @@
+@import '../styles/vars.scss';
+
+.walkthrough {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 100vh;
+  padding-top: calc(32px + env(safe-area-inset-top));
+  // padding-left: 24px;
+  // padding-right: 24px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  position: relative;
+  background-color: $White;
+}
+
+.walkthrough-skip {
+  background: none;
+  border: none;
+  padding: 0;
+  height: 30px;
+  width: 64px;
+  background-color: $G_00;
+  font-size: 17px;
+  font-weight: 500;
+  color: $G_06;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// One page visible at a time; slide area clips and slides edge-to-edge (within padding)
+.walkthrough-slide-wrap {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+  min-height: 280px;
+  display: block;
+  touch-action: pan-y; // allow vertical scroll, we handle horizontal swipe
+  cursor: grab;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.walkthrough-slide-track {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+  height: 100%;
+}
+
+.walkthrough-slide-page {
+  display: flex;
+  align-self: start;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  flex-shrink: 0;
+  // width set inline = 100/n % of track so exactly one page fills the viewport
+}
+
+.walkthrough-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.walkthrough-svg {
+  width: 80px;
+  height: 80px;
+  color: $Orange;
+  flex-shrink: 0;
+}
+
+.walkthrough-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: $Orange;
+  line-height: 1;
+  white-space: normal;
+}
+
+.walkthrough-subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: $Text;
+
+  line-height: 1.2;
+}
+
+.walkthrough-content-box {
+  width: 88%;
+  // height: 360px;
+  // background-color: $G_02;
+  border-radius: 28px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 16px;
+
+  .walkthrough-content-box-icon {
+    width: 100%;
+    height: 100%;
+    color: $Green;
+    object-fit: contain;
+  }
+}
+
+.walkthrough-text {
+  font-size: 18px;
+  font-weight: 450;
+  color: $Text;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 320px;
+}
+
+// Pagination
+.walkthrough-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+}
+
+.walkthrough-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: $G_04;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s ease, background-color 0.25s ease, width 0.25s ease;
+
+  &:active {
+    transform: scale(1.1);
+  }
+
+  &.active {
+    background-color: $Orange;
+    width: 24px;
+    border-radius: 4px;
+  }
+}
+
+// Base button
+.walkthrough-btn {
+  width: 80%;
+  max-width: 360px;
+  height: 54px;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease, transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+// NEXT = outline/secondary
+.walkthrough-btn-next {
+  background-color: transparent;
+  color: $Orange;
+  border: 2px solid $Orange;
+}
+
+// START = filled primary CTA
+.walkthrough-btn-start {
+  background-color: $Orange;
+  color: $White;
+  // border: 2px solid $Dark;
+}
+
+// Dark theme
+[data-theme='dark'] .walkthrough {
+  background-color: #1e1b2e;
+}
+
+[data-theme='dark'] .walkthrough-skip {
+  color: $G_07;
+}
+
+[data-theme='dark'] .walkthrough-content-box {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .walkthrough-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .walkthrough-subtitle {
+  color: $G_07;
+}
+
+[data-theme='dark'] .walkthrough-btn-next {
+  border-color: $Orange;
+  color: $Orange;
+}
+
+[data-theme='dark'] .walkthrough-btn-start {
+  background-color: $Orange;
+  border-color: $Orange;
+  color: #1e1b2e;
+}

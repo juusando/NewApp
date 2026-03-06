@@ -1,0 +1,57 @@
+$Green: #00DEA3;
+$Dark: #261147;
+$Orange: #FF6A56;
+$Yellow: #FEA300;
+$Pink: #FF3A81;
+$Purple: #9648DE;
+$Blue: #15A6F8;
+$Text: #513C6A;
+$Red: #D90D3E;
+
+$White: #FFFFFF;
+$W_20: #ffffff31;
+$G_00: #F9FAFC;
+$G_01: #F5F6FA;
+$G_02: #F0F0F9;
+$G_03: #ebebf9;
+$G_04: #DEDEEB;
+$G_05: #CCCEDE;
+$G_06: #BBBDD6;
+$G_07: #ABADC8;
+$G_08: #878BBA;
+$G_09: #545887;
+$G_10: #212443;
+
+
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+
+* {
+    color: inherit;
+    margin: 0;
+    font-family: "outfit";
+    font-weight: 450;
+    font-size: 18px;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+}
+
+svg {
+    width: 32px;
+    stroke-width: 1.5px;
+}
+
+.hero{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 32px;
+    color: $Text ;
+    // padding: 24px 0;
+}

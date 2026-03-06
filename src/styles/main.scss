@@ -1,0 +1,145 @@
+@use 'sass:color';
+@import './vars.scss';
+
+// - - - - - - - - - - - - - - - - - - - - - -  SETTING ITEM
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px;
+  min-height: 64px;
+  background-color: $White;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:not(.disabled):active {
+    transform: scale(0.98);
+  }
+
+  &.disabled {
+    cursor: default;
+  }
+
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .item-icon {
+      width: 24px;
+      height: 24px;
+      color: $Orange;
+      stroke-width: 1.2px;
+    }
+
+    span {
+      font-size: 18px;
+      font-weight: 400;
+      color: $Dark;
+    }
+
+
+  }
+
+  .arrow-icon {
+    width: 26px;
+    height: 26px;
+    color: $G_06;
+
+  }
+
+  .item-right span {
+    font-size: 16px;
+    color: $G_08;
+  }
+}
+
+
+// - - - - - - - - - - - - - - - - - - - - - -  DARK MODE
+
+[data-theme='dark'] {
+
+  .page-container {
+    background-color: color.adjust(#333444, $lightness: -8%);
+
+    .about-menu {
+      background-color: color.adjust(#333444, $lightness: -6%);
+
+      .setting-item,
+      .menu-item {
+        background-color: color.adjust(#333444, $lightness: -10%);
+
+        .item-left span {
+          color: color.adjust(#333444, $lightness: 40%);
+        }
+
+        .arrow-icon {
+          color: color.adjust(#333444, $lightness: 10%);
+        }
+
+        .item-right span {
+          color: color.adjust(#333444, $lightness: 24%);
+        }
+      }
+    }
+
+    .content {
+      .about-hero {
+        background-color: color.adjust(#333444, $lightness: -10%);
+
+        .about-content {
+          color: color.adjust(#333444, $lightness: 50%);
+
+          h1 {
+            color: color.adjust(#333444, $lightness: 50%);
+          }
+        }
+      }
+    }
+
+    // - - - - - - - - - - - Button
+
+    .btn-z {
+      background-color: $Orange;
+      color: #333444;
+      
+      span {
+        color: #333444;
+      }
+
+      .icon-z {
+        color: #333444;
+      }
+    }
+
+    .lined {
+      background-color: transparent;
+      border: 2px solid $Orange;
+      color: $Orange;
+
+         span {
+        color: $Orange;
+      }
+
+      .icon-z {
+        color: $Orange;
+      }
+    }
+
+    // - - - - - - - - - - - - - Inputs
+
+    .input-wrap {
+      border-color:  color.adjust(#333444, $lightness: 7%);
+      
+      .field-z {
+        color:  color.adjust(#333444, $lightness: 50%);
+      }
+
+      svg {
+        color:  color.adjust(#333444, $lightness: 30%);
+      }
+    }
+  }
+}
